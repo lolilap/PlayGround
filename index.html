@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101619">
+  <title>FRONTLINE: LAST SIGNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">F</span><span>FRONTLINE<span class="brand-sub"> / LAST SIGNAL</span></span></div><div class="top-meta"><span class="live-dot"></span> ЛОКАЛЬНАЯ ОПЕРАЦИЯ <span class="divider">|</span> 2049</div></header>
+    <section class="stage">
+      <canvas id="game" aria-label="Игровое поле"></canvas>
+      <div id="hud" class="hud hidden">
+        <div class="hud-top"><div class="match-label"><span class="live-dot"></span><span id="modeHud">КОМАНДНЫЙ БОЙ</span><small id="mapHud">NEON JUNCTION</small></div><div class="scoreboard"><span class="blue-score" id="blueScore">00</span><span class="score-dash">:</span><span class="red-score" id="redScore">00</span><small id="roundHud">РАУНД 1 / 3</small></div><div class="timer" id="timer">05:00</div></div>
+        <div class="objective-banner" id="objectiveBanner">УНИЧТОЖЬТЕ ПРОТИВНИКА</div>
+        <div class="killfeed" id="killfeed"></div>
+        <div class="bottom-hud"><div class="player-stats"><div class="health-icon">+</div><div><strong id="healthNum">100</strong><small>ЗДОРОВЬЕ</small></div><div class="health-track"><i id="healthBar"></i></div></div><div class="hint" id="hint">WASD ДВИЖЕНИЕ <b>·</b> МЫШЬ ОГОНЬ <b>·</b> R ПЕРЕЗАРЯДКА</div><div class="weapon"><div class="weapon-copy"><small>ШТУРМОВАЯ ВИНТОВКА</small><strong><span id="ammo">30</span><i>/</i><span id="reserve">120</span></strong></div><div class="weapon-icon">⌁</div></div></div>
+        <div class="mobile-controls" id="mobileControls"><div class="stick-zone" id="stick"><span class="stick-knob"></span></div><button id="fireTouch" class="touch-fire">ОГОНЬ</button><button id="reloadTouch" class="touch-reload">↻</button></div>
+        <div id="pauseLayer" class="pause-layer hidden"><div class="pause-card"><span class="eyebrow">ПОЛЕВОЙ ТАКТИЧЕСКИЙ ЭКРАН</span><h2>ПАУЗА</h2><p>Операция ждёт твоего решения.</p><button class="primary-btn" id="resumeBtn">ПРОДОЛЖИТЬ <span>→</span></button><button class="text-btn" id="quitBtn">ВЕРНУТЬСЯ В ШТАБ</button></div></div>
+        <div id="endLayer" class="pause-layer hidden"><div class="pause-card end-card"><span class="eyebrow" id="endEyebrow">ОПЕРАЦИЯ ЗАВЕРШЕНА</span><h2 id="endTitle">ПОБЕДА</h2><p id="endCopy">Сектор под контролем.</p><div class="end-stats"><span>УСТРАНЕНИЯ <b id="finalKills">0</b></span><span>ТОЧНОСТЬ <b id="finalAccuracy">0%</b></span></div><button class="primary-btn" id="againBtn">ЕЩЁ РАЗ <span>↻</span></button><button class="text-btn" id="endMenuBtn">ВЕРНУТЬСЯ В ШТАБ</button></div></div>
+      </div>
+      <div id="menu" class="menu-layer">
+        <div class="menu-copy"><div class="eyebrow"><span class="live-dot"></span> ОДИНОЧНАЯ ОПЕРАЦИЯ · 01</div><h1>ПОСЛЕДНИЙ<br><span>СИГНАЛ</span></h1><p class="lead">Один боец. Целый сектор против тебя.<br>Выбери задачу — и выходи на связь.</p><div class="feature-row"><span>⌖ <b>3</b> УНИКАЛЬНЫЕ АРЕНЫ</span><span>◈ <b>3</b> РЕЖИМА</span><span>⌁ БОИ С БОТАМИ</span></div></div>
+        <div class="setup-panel"><div class="panel-head"><div><span class="eyebrow">НАСТРОЙКИ ОПЕРАЦИИ</span><h2>СОБРАТЬ МАТЧ</h2></div><span class="panel-index">01—04</span></div>
+          <label class="field-label" for="modeSelect">РЕЖИМ</label><div class="select-wrap"><select id="modeSelect"><option value="tdm">Командный бой</option><option value="dom">Захват зоны</option><option value="hardpoint">Опорные пункты</option><option value="ffa">Каждый сам за себя</option></select><span>⌄</span></div><p class="mode-desc" id="modeDesc">Команда с наибольшим числом устранений побеждает.</p>
+          <label class="field-label" for="mapSelect">АРЕНА</label><div class="select-wrap"><select id="mapSelect"><option value="junction">Neon Junction <small>— городская развязка</small></option><option value="harbor">Greywater Port — грузовой терминал</option><option value="mesa">Red Mesa — пустынный форпост</option></select><span>⌄</span></div>
+          <div class="field-grid"><div><label class="field-label" for="botsSelect">БОТЫ <span class="field-note">(1–11)</span></label><div class="select-wrap"><select id="botsSelect"><option value="3">3 бойца</option><option value="5" selected>5 бойцов</option><option value="7">7 бойцов</option><option value="9">9 бойцов</option><option value="11">11 бойцов</option></select><span>⌄</span></div></div><div><label class="field-label" for="difficultySelect">СЛОЖНОСТЬ</label><div class="select-wrap"><select id="difficultySelect"><option value="recruit">Новичок</option><option value="regular" selected>Боец</option><option value="veteran">Ветеран</option></select><span>⌄</span></div></div></div>
+          <label class="field-label" for="roundsSelect">ДЛИТЕЛЬНОСТЬ</label><div class="select-wrap"><select id="roundsSelect"><option value="3">3 раунда · короткий бой</option><option value="5" selected>5 раундов · стандарт</option><option value="8">8 раундов · долгая операция</option></select><span>⌄</span></div>
+          <button id="startBtn" class="primary-btn">НАЧАТЬ ОПЕРАЦИЮ <span>→</span></button><div class="controls-note"><span>W A S D</span> движение <i>·</i> <span>МЫШЬ</span> прицел / огонь <i>·</i> <span>SHIFT</span> рывок <i>·</i> <span>ESC</span> пауза</div>
+        </div><div class="menu-footer"><span>СЕКТОР 07 / НЕОПОЗНАННЫЙ СИГНАЛ</span><span>ОРИГИНАЛЬНЫЕ КАРТЫ · НЕЗАВИСИМАЯ ИГРА</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
